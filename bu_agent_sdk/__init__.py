@@ -20,10 +20,24 @@ Example:
 
 from bu_agent_sdk.agent import Agent
 from bu_agent_sdk.observability import Laminar, observe, observe_debug
+from bu_agent_sdk.langfuse_observability import (
+    LangfuseClient,
+    observe_langfuse,
+    observe_langfuse_debug,
+    is_langfuse_available,
+    flush_langfuse,
+)
 
 __all__ = [
     "Agent",
+    # Laminar observability
     "Laminar",
     "observe",
     "observe_debug",
+    # Langfuse observability
+    "LangfuseClient",
+    "observe_langfuse",
+    "observe_langfuse_debug",
+    "is_langfuse_available",
+    "flush_langfuse",
 ]
