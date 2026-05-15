@@ -233,6 +233,8 @@ See [`bu_agent_sdk/examples/`](./bu_agent_sdk/examples/) for more:
 - `claude_code.py` - Full Claude Code clone with sandboxed filesystem
 - `dependency_injection.py` - FastAPI-style dependency injection
 
+For an always-on box agent with Telegram control, see [Browser Use Box](https://browser-use.com/bux) and the [15-second demo](https://www.tiktok.com/@browser_use/video/7639824093721758989).
+
 ## The Bitter Truth
 
 Every abstraction is a liability. Every "helper" is a failure point.
