@@ -137,6 +137,40 @@ async for event in agent.query_stream("do something"):
             print(f"Done: {text}")
 ```
 
+### Observability with Langfuse
+
+Optional tracing and observability with [Langfuse](https://langfuse.com):
+
+```bash
+# Install with Langfuse support
+uv add bu-agent-sdk[langfuse]
+
+# Set environment variables
+export LANGFUSE_SECRET_KEY=sk-...
+export LANGFUSE_PUBLIC_KEY=pk-...
+```
+
+```python
+from bu_agent_sdk import observe_langfuse, is_langfuse_available, flush_langfuse
+
+@observe_langfuse(name="my_tool", as_type="span")
+async def my_tool(query: str) -> str:
+    return await process(query)
+
+@observe_langfuse(name="llm_call", as_type="generation")
+async def call_llm(prompt: str) -> str:
+    return await llm.generate(prompt)
+
+# Check if Langfuse is available
+if is_langfuse_available():
+    print("Langfuse tracing enabled")
+
+# Flush traces before exit
+flush_langfuse()
+```
+
+Alternative: Use [Laminar](https://www.lmnr.ai/) with `uv add bu-agent-sdk[observability]` and the `@observe` decorator.
+
 ## Claude Code in 100 Lines
 
 A sandboxed coding assistant with dependency injection:
