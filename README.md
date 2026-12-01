@@ -233,6 +233,14 @@ See [`bu_agent_sdk/examples/`](./bu_agent_sdk/examples/) for more:
 - `claude_code.py` - Full Claude Code clone with sandboxed filesystem
 - `dependency_injection.py` - FastAPI-style dependency injection
 
+### Browser Use Cloud API (Direct Access)
+
+See [`examples/direct-api/`](./examples/direct-api/) for examples calling the [Browser Use Cloud API](https://docs.browser-use.com/cloud/api-v3) directly without an SDK:
+
+- `custom_proxy.sh` - curl/bash script for custom proxy
+- `custom_proxy.py` - Python with requests (no SDK)
+- `custom_proxy.ts` - TypeScript/Node.js with fetch (no SDK)
+
 ## The Bitter Truth
 
 Every abstraction is a liability. Every "helper" is a failure point.
